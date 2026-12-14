@@ -47,7 +47,7 @@ python3 tools/build.py --check
 - `src/` 存放 HTML 模板、CSS 和原生 JavaScript。
 - [data/catalog.json](data/catalog.json) 存放可编辑的书目和复本。字段见[书目说明](data/README.md)。
 - `tools/catalog.py` 检查字段、书目号、馆藏地和常见隐私信息。`tools/build.py` 在本地合并页面，不向馆方发起请求。
-- `docs/index.html` 供 GitHub Pages 发布，与离线 HTML 内容一致。修改源码或数据后请重新生成页面，并随改动提交。持续集成会检查页面是否过期。
+- `docs/index.html` 供 GitHub Pages 发布，与离线 HTML 内容一致。修改源码或数据后请重新生成页面，并随改动提交。在 GitHub 上也可通过 Actions 手动运行「Check catalog and site」，执行单元测试、JavaScript 语法检查和页面一致性检查。
 
 ## 纠错与许可
 
