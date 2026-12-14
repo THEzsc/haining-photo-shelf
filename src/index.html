@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <title>海宁馆摄影书架</title>
+    <meta
+      name="description"
+      content="按楼层、书架、列和层浏览浙江大学海宁国际分馆的摄影书，查索书号，收藏想读书目。独立整理，非官方项目。"
+    />
+    <!-- STYLES -->
+  </head>
+  <body>
+    <header class="wrap">
+      <div class="head">
+        <div class="mast">
+          <svg class="logo" viewBox="0 0 44 46" aria-hidden="true">
+            <path
+              d="M2 13V4h10m20 0h10v9M2 33v9h10m20 0h10v-9M9 12h7v22H9zm10 0h6v22h-6zm9 1 5-1 4 21-5 1zM9 28h7m3 0h6m6-1 5-1"
+            />
+          </svg>
+          <div>
+            <h1>海宁馆摄影书架</h1>
+            <p class="sub">浙大海宁国际分馆 · <span id="date"></span> 快照</p>
+          </div>
+        </div>
+        <div class="topActions">
+          <button id="help" class="soft" aria-label="使用说明与备份">
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 16v-5m0-4v.5" /></svg
+            ><span class="txt">说明与备份</span></button
+          ><button id="export" class="btn" aria-label="导出当前书单">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" /></svg
+            ><span class="txt">导出书单</span>
+          </button>
+        </div>
+      </div>
+      <nav class="tabs" id="tabs" aria-label="浏览范围"></nav>
+    </header>
+    <div class="toolbar">
+      <div class="filters wrap">
+        <div class="query">
+          <svg viewBox="0 0 24 24">
+            <circle cx="10.5" cy="10.5" r="7.5" />
+            <path d="m16 16 5 5" /></svg
+          ><input
+            type="search"
+            placeholder="书名、作者、主题、索书号"
+            aria-label="在当前范围检索"
+            id="q"
+            autocomplete="off"
+          />
+        </div>
+        <select id="zone" class="mobile" aria-label="楼层与架位"></select>
+        <select id="topic" aria-label="摄影主题"></select
+        ><select id="lang" aria-label="书目库">
+          <option value="">中西文</option>
+          <option>中文库</option>
+          <option>西文库</option></select
+        ><select id="state" aria-label="借阅或阅读状态"></select
+        ><button id="reset" class="soft">重置</button>
+        <button class="main" id="shuffle">
+          <svg viewBox="0 0 24 24">
+            <path
+              d="M3 6h3c5 0 6 12 12 12h3m-3-3 3 3-3 3M3 18h3c2 0 3-2 4-4m4-6c1-2 2-2 4-2h3m-3-3 3 3-3 3"
+            /></svg
+          >随机一本</button
+        ><i class="break"></i>
+      </div>
+    </div>
+    <div class="layout wrap">
+      <aside class="rail" id="rail" aria-label="位置索引"></aside>
+      <main>
+        <div id="quick"></div>
+        <div id="summary" aria-live="polite"></div>
+        <div id="list"></div>
+        <button class="btn" id="top">回到顶部</button>
+      </main>
+    </div>
+
+    <footer class="wrap">
+      <a
+        href="https://github.com/THEzsc/haining-photo-shelf"
+        rel="noopener"
+        target="_blank"
+        >GitHub 源码与纠错</a
+      >
+      <a
+        href="https://github.com/THEzsc/haining-photo-shelf/releases/latest/download/haining-photo-shelf.html"
+        >下载离线版</a
+      >
+      <a href="https://opac.zju.edu.cn/F/" target="_blank" rel="noopener"
+        >浙大馆藏目录</a
+      >
+      <a
+        href="https://lib.intl.zju.edu.cn/zh-hans/using-the-library/book-borrowing"
+        target="_blank"
+        rel="noopener"
+        >海宁馆找书指南</a
+      >
+      <span>个人整理，与馆方无隶属关系。</span>
+    </footer>
+    <dialog id="info" aria-labelledby="it">
+      <button class="x" aria-label="关闭"></button>
+      <h2 id="it">使用说明与备份</h2>
+      <div id="about">
+        <p>
+          <b>怎么找书</b>　例如 33B 第 4 列第 2 层对应架标 33B
+          4-2。按索书号核对书脊。如果书已移动或没有架位，请点「查馆藏」核实。
+        </p>
+        <p>
+          <b>收录范围</b>　从浙大馆藏中文库、西文库检索 J4、TB8
+          分类和索书号，再按题名、主题、作者等补查。只保留海宁国际分馆的单册。同一书目下的卷册和复本分别列出。个别书可能漏收或归类有误。
+        </p>
+        <p>
+          <b>阅读记录</b
+          >　点书签加入想读，展开书名可以标记读过。标记按书目保存在当前浏览器，线上版和本地文件各自保存。换设备或清理浏览器前请先备份。导入会合并记录，相同书目以备份为准。
+        </p>
+        <p>
+          <b>导出书单</b>　导出当前筛选结果的
+          CSV，包括阅读状态。分享前请检查这列。
+        </p>
+        <p>
+          <a
+            href="https://github.com/THEzsc/haining-photo-shelf"
+            rel="noopener"
+            target="_blank"
+            >查看来源与反馈</a
+          >　<a
+            href="https://github.com/THEzsc/haining-photo-shelf/releases/latest/download/haining-photo-shelf.html"
+            >下载离线版</a
+          >
+        </p>
+      </div>
+      <div class="flex">
+        <button class="btn" id="backup">备份阅读记录</button
+        ><button class="btn" id="restore">导入记录</button
+        ><input type="file" id="file" accept=".json,application/json" hidden />
+      </div>
+      <p id="result" role="status"></p>
+    </dialog>
+    <div class="notice" id="toast" role="status"></div>
+    <noscript
+      >请启用 JavaScript 查看本页书目，也可在
+      <a
+        href="https://github.com/THEzsc/haining-photo-shelf/blob/main/data/catalog.json"
+        >GitHub 上查看原始书目</a
+      >。</noscript
+    >
+    <!-- DATA -->
+    <!-- SCRIPT -->
+  </body>
+</html>

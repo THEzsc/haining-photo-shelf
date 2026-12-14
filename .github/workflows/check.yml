@@ -1,0 +1,17 @@
+name: Check catalog and site
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s tests
+      - run: node --check src/app.js
+      - run: python3 tools/build.py --check
